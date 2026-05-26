@@ -1,0 +1,61 @@
+name: 🐛 Bug Report
+description: Сообщить об ошибке или сбое в работе сервиса
+title: "[BUG]: "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Спасибо, что решили сообщить об ошибке! Пожалуйста, заполните форму ниже, чтобы мы могли быстрее разобраться.
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Описание ошибки
+      description: Четкое и краткое описание того, что идет не так.
+      placeholder: API возвращает 500 ошибку при попытке обновить профиль...
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Шаги для воспроизведения
+      description: Опишите шаги, которые приводят к багу.
+      placeholder: |
+        1. Отправить PATCH запрос на /api/v1/users/me
+        2. Передать пустой JSON body
+        3. Посмотреть на ответ сервера
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected_actual
+    attributes:
+      label: Ожидаемое и фактическое поведение
+      placeholder: |
+        Ожидалось: Ошибка 400 Bad Request с валидацией.
+        Фактически: Сервер падает с 500 Internal Server Error.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: environment
+    attributes:
+      label: Окружение (Среда)
+      description: Где воспроизводится баг?
+      options:
+        - Local
+        - Staging
+        - Production
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Логи или Скриншоты
+      description: Вставьте сюда логи сервера/консоли или перетащите скриншоты.
+      render: bash
+      placeholder: |
+        [Nest] 2026-05-26 ERROR [ExceptionsHandler] Cannot read properties of undefined...

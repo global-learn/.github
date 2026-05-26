@@ -1,0 +1,36 @@
+name: 🚀 Feature Request
+description: Предложить новую фичу или улучшение архитектуры
+title: "[FEATURE]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Какую проблему решает эта фича?
+      description: Опишите, в чем неудобство текущей реализации или чего не хватает.
+      placeholder: Текущая структура модулей монолита усложняет изоляцию контекстов...
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: Предлагаемое решение
+      description: Подробно опишите, как вы видите реализацию (можно затронуть архитектуру, API, слои).
+      placeholder: Предлагаю вынести логику в отдельный bounded context и использовать CQRS для...
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Альтернативные варианты
+      description: Рассматривали ли вы другие подходы?
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Критерии готовности (DoD)
+      options:
+        - label: Я готов сам заняться реализацией этой фичи
+        - label: Потребуются изменения в схеме БД (Prisma/Migrations)
